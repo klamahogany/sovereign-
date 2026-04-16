@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kay 🖤 — My World</title>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kay 🖤">
+<meta name="theme-color" content="#e8b4b8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rose: #e8b4b8;
+  --rose-deep: #d4888e;
+  --rose-pale: #f5dde0;
+  --rose-blush: #fdf0f1;
+  --cream: #faf6f0;
+  --cream2: #f5ede3;
+  --cream3: #ede0d0;
+  --brown: #8b6f5e;
+  --brown-light: #c4a898;
+  --brown-dim: #a08878;
+  --text: #3d2c28;
+  --text2: #7a5c54;
+  --muted: #b09088;
+  --white: #fffcf9;
+  --border: #ecddd6;
+  --border2: #e0cec6;
+  --sage: #9cad9a;
+  --gold: #c9a84c;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–cream);
+color: var(–text);
+font-family: ‘DM Sans’, sans-serif;
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* soft texture overlay */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 200 200’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘n’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.65’ numOctaves=‘3’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23n)’ opacity=‘0.02’/%3E%3C/svg%3E”);
+pointer-events: none;
+z-index: 9999;
+}
+
+/* ── NAV ── */
+nav {
+position: sticky;
+top: 0;
+z-index: 100;
+background: rgba(250,246,240,0.92);
+backdrop-filter: blur(16px);
+border-bottom: 1px solid var(–border);
+padding: 0 20px;
+height: 52px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.nav-name {
+font-family: ‘Playfair Display’, serif;
+font-size: 18px;
+font-style: italic;
+color: var(–rose-deep);
+letter-spacing: 0.5px;
+}
+
+.nav-tabs {
+display: flex;
+gap: 0;
+list-style: none;
+}
+
+.nav-tabs a {
+display: block;
+padding: 6px 12px;
+font-size: 11px;
+letter-spacing: 1px;
+color: var(–muted);
+text-decoration: none;
+font-family: ‘DM Mono’, monospace;
+transition: color 0.2s;
+text-transform: uppercase;
+}
+
+.nav-tabs a:hover { color: var(–rose-deep); }
+
+/* ── HERO ── */
+#hero {
+padding: 60px 24px 48px;
+position: relative;
+overflow: hidden;
+background: linear-gradient(160deg, var(–rose-blush) 0%, var(–cream) 60%);
+border-bottom: 1px solid var(–border);
+}
+
+.hero-orb {
+position: absolute;
+width: 300px;
+height: 300px;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(232,180,184,0.3), transparent 70%);
+top: -80px;
+right: -60px;
+pointer-events: none;
+}
+
+.hero-orb2 {
+position: absolute;
+width: 200px;
+height: 200px;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(156,173,154,0.15), transparent 70%);
+bottom: -40px;
+left: 20px;
+pointer-events: none;
+}
+
+.hero-eyebrow {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+letter-spacing: 3px;
+color: var(–rose-deep);
+margin-bottom: 12px;
+opacity: 0;
+animation: softUp 0.8s ease 0.1s forwards;
+text-transform: uppercase;
+}
+
+.hero-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(42px, 10vw, 72px);
+line-height: 1.05;
+margin-bottom: 8px;
+opacity: 0;
+animation: softUp 0.8s ease 0.3s forwards;
+}
+
+.hero-title .t1 { color: var(–text); display: block; }
+.hero-title .t2 { color: var(–rose-deep); font-style: italic; display: block; }
+
+.hero-desc {
+font-size: 15px;
+color: var(–text2);
+line-height: 1.7;
+max-width: 340px;
+margin-bottom: 32px;
+font-weight: 300;
+opacity: 0;
+animation: softUp 0.8s ease 0.5s forwards;
+}
+
+.hero-pills {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+opacity: 0;
+animation: softUp 0.8s ease 0.7s forwards;
+}
+
+.pill {
+padding: 6px 16px;
+border-radius: 20px;
+font-size: 12px;
+font-family: ‘DM Mono’, monospace;
+letter-spacing: 1px;
+border: 1px solid var(–border2);
+background: var(–white);
+color: var(–text2);
+}
+
+.pill.rose { background: var(–rose-pale); border-color: var(–rose); color: var(–rose-deep); }
+.pill.sage { background: rgba(156,173,154,0.15); border-color: rgba(156,173,154,0.4); color: #6a8a68; }
+.pill.gold { background: rgba(201,168,76,0.1); border-color: rgba(201,168,76,0.3); color: #9a7a2c; }
+
+/* countdown */
+.countdown-strip {
+display: flex;
+gap: 12px;
+margin-top: 28px;
+flex-wrap: wrap;
+opacity: 0;
+animation: softUp 0.8s ease 0.9s forwards;
+}
+
+.countdown-card {
+background: var(–white);
+border: 1px solid var(–border);
+border-radius: 12px;
+padding: 14px 18px;
+text-align: center;
+min-width: 80px;
+box-shadow: 0 2px 12px rgba(180,120,110,0.06);
+}
+
+.countdown-num {
+font-family: ‘Playfair Display’, serif;
+font-size: 28px;
+color: var(–rose-deep);
+line-height: 1;
+margin-bottom: 4px;
+}
+
+.countdown-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 9px;
+letter-spacing: 2px;
+color: var(–muted);
+text-transform: uppercase;
+}
+
+/* ── SECTIONS ── */
+section {
+padding: 56px 24px;
+border-top: 1px solid var(–border);
+}
+
+section:nth-child(even) { background: var(–cream2); }
+section:nth-child(odd) { background: var(–cream); }
+
+.sec-header {
+margin-bottom: 28px;
+}
+
+.sec-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+letter-spacing: 3px;
+color: var(–rose-deep);
+text-transform: uppercase;
+margin-bottom: 6px;
+}
+
+.sec-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 28px;
+color: var(–text);
+line-height: 1.2;
+}
+
+.sec-title em { color: var(–rose-deep); font-style: italic; }
+
+/* ── SAVINGS ── */
+.savings-card {
+background: var(–white);
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 24px;
+margin-bottom: 16px;
+box-shadow: 0 2px 16px rgba(180,120,110,0.06);
+}
+
+.savings-top {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+margin-bottom: 16px;
+}
+
+.savings-goal-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+letter-spacing: 2px;
+color: var(–muted);
+text-transform: uppercase;
+margin-bottom: 4px;
+}
+
+.savings-amount {
+font-family: ‘Playfair Display’, serif;
+font-size: 36px;
+color: var(–text);
+line-height: 1;
+}
+
+.savings-goal {
+font-size: 13px;
+color: var(–muted);
+margin-top: 2px;
+}
+
+.savings-pct {
+font-family: ‘Playfair Display’, serif;
+font-size: 24px;
+color: var(–rose-deep);
+}
+
+.savings-bar-bg {
+height: 8px;
+background: var(–rose-pale);
+border-radius: 8px;
+overflow: hidden;
+margin-bottom: 12px;
+}
+
+.savings-bar-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–rose), var(–rose-deep));
+border-radius: 8px;
+transition: width 0.6s ease;
+}
+
+.savings-input-row {
+display: flex;
+gap: 8px;
+margin-top: 12px;
+}
+
+.savings-input {
+flex: 1;
+background: var(–cream);
+border: 1px solid var(–border2);
+border-radius: 8px;
+padding: 10px 14px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 14px;
+color: var(–text);
+outline: none;
+}
+
+.savings-input:focus { border-color: var(–rose); }
+.savings-input::placeholder { color: var(–muted); }
+
+.btn-rose {
+background: var(–rose-deep);
+color: var(–white);
+border: none;
+padding: 10px 20px;
+border-radius: 8px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 13px;
+font-weight: 500;
+cursor: pointer;
+transition: background 0.2s;
+}
+
+.btn-rose:hover { background: var(–rose); }
+
+.bills-list {
+display: flex;
+flex-direction: column;
+gap: 8px;
+margin-top: 20px;
+}
+
+.bill-row {
+display: flex;
+align-items: center;
+gap: 12px;
+background: var(–white);
+border: 1px solid var(–border);
+border-radius: 10px;
+padding: 12px 16px;
+cursor: pointer;
+transition: border-color 0.2s;
+}
+
+.bill-row:hover { border-color: var(–rose); }
+
+.bill-check {
+width: 20px;
+height: 20px;
+border-radius: 50%;
+border: 2px solid var(–border2);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 10px;
+color: transparent;
+transition: all 0.2s;
+flex-shrink: 0;
+}
+
+.bill-row.paid .bill-check {
+background: var(–sage);
+border-color: var(–sage);
+color: white;
+}
+
+.bill-name {
+flex: 1;
+font-size: 14px;
+font-weight: 500;
+color: var(–text);
+}
+
+.bill-row.paid .bill-name {
+text-decoration: line-through;
+color: var(–muted);
+}
+
+.bill-amount {
+font-family: ‘DM Mono’, monospace;
+font-size: 13px;
+color: var(–text2);
+}
+
+.bill-due {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+color: var(–muted);
+letter-spacing: 1px;
+}
+
+/* ── CRCST ── */
+.crcst-domains {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.domain-card {
+background: var(–white);
+border: 1px solid var(–border);
+border-radius: 12px;
+padding: 18px;
+cursor: pointer;
+transition: border-color 0.2s;
+}
+
+.domain-card:hover { border-color: var(–rose); }
+
+.domain-header {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 10px;
+}
+
+.domain-icon {
+width: 32px;
+height: 32px;
+border-radius: 8px;
+background: var(–rose-pale);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 14px;
+flex-shrink: 0;
+}
+
+.domain-name {
+font-size: 14px;
+font-weight: 500;
+color: var(–text);
+flex: 1;
+line-height: 1.3;
+}
+
+.domain-pct {
+font-family: ‘DM Mono’, monospace;
+font-size: 12px;
+color: var(–rose-deep);
+}
+
+.domain-bar-bg {
+height: 5px;
+background: var(–rose-pale);
+border-radius: 4px;
+overflow: hidden;
+}
+
+.domain-bar-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–rose), var(–rose-deep));
+border-radius: 4px;
+transition: width 0.5s ease;
+}
+
+.domain-topics {
+display: none;
+margin-top: 14px;
+padding-top: 14px;
+border-top: 1px solid var(–border);
+display: none;
+flex-direction: column;
+gap: 6px;
+}
+
+.domain-card.open .domain-topics { display: flex; }
+
+.topic-item {
+display: flex;
+align-items: center;
+gap: 10px;
+cursor: pointer;
+}
+
+.topic-check {
+width: 16px;
+height: 16px;
+border-radius: 4px;
+border: 1.5px solid var(–border2);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 9px;
+color: transparent;
+transition: all 0.2s;
+flex-shrink: 0;
+}
+
+.topic-item.done .topic-check {
+background: var(–rose-deep);
+border-color: var(–rose-deep);
+color: white;
+}
+
+.topic-item.done .topic-text {
+text-decoration: line-through;
+color: var(–muted);
+}
+
+.topic-text {
+font-size: 13px;
+color: var(–text2);
+line-height: 1.4;
+}
+
+.exam-countdown {
+background: linear-gradient(135deg, var(–rose-pale), var(–cream2));
+border: 1px solid var(–rose);
+border-radius: 14px;
+padding: 20px;
+margin-bottom: 20px;
+text-align: center;
+}
+
+.exam-date-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+letter-spacing: 2px;
+color: var(–rose-deep);
+text-transform: uppercase;
+margin-bottom: 6px;
+}
+
+.exam-date-text {
+font-family: ‘Playfair Display’, serif;
+font-size: 22px;
+color: var(–text);
+margin-bottom: 4px;
+}
+
+.exam-days-left {
+font-size: 13px;
+color: var(–text2);
+}
+
+/* ── DALLAS MOVE ── */
+.move-categories {
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+
+.move-cat {
+background: var(–white);
+border: 1px solid var(–border);
+border-radius: 12px;
+overflow: hidden;
+}
+
+.move-cat-header {
+padding: 14px 18px;
+display: flex;
+align-items: center;
+gap: 12px;
+cursor: pointer;
+border-bottom: 1px solid var(–border);
+}
+
+.move-cat-icon { font-size: 18px; }
+
+.move-cat-name {
+font-size: 15px;
+font-weight: 500;
+color: var(–text);
+flex: 1;
+}
+
+.move-cat-progress {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+color: var(–muted);
+}
+
+.move-cat-body {
+padding: 14px 18px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.move-item {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+cursor: pointer;
+}
+
+.move-check {
+width: 18px;
+height: 18px;
+border-radius: 4px;
+border: 1.5px solid var(–border2);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 9px;
+color: transparent;
+transition: all 0.2s;
+flex-shrink: 0;
+margin-top: 1px;
+}
+
+.move-item.done .move-check {
+background: var(–sage);
+border-color: var(–sage);
+color: white;
+}
+
+.move-item.done .move-text {
+text-decoration: line-through;
+color: var(–muted);
+}
+
+.move-text { font-size: 14px; color: var(–text2); line-height: 1.5; }
+
+/* ── HABITS ── */
+.habits-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+}
+
+.habit-card {
+background: var(–white);
+border: 1px solid var(–border);
+border-radius: 14px;
+padding: 18px;
+position: relative;
+overflow: hidden;
+}
+
+.habit-card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 3px;
+}
+
+.habit-health::before { background: linear-gradient(90deg, #f4a4a8, var(–rose-deep)); }
+.habit-reading::before { background: linear-gradient(90deg, #c4a898, var(–brown)); }
+.habit-spirit::before { background: linear-gradient(90deg, #b8c9b6, var(–sage)); }
+.habit-grillz::before { background: linear-gradient(90deg, #d4c070, var(–gold)); }
+
+.habit-icon { font-size: 24px; margin-bottom: 8px; display: block; }
+
+.habit-name {
+font-size: 13px;
+font-weight: 500;
+color: var(–text);
+margin-bottom: 12px;
+line-height: 1.3;
+}
+
+.habit-week {
+display: flex;
+gap: 4px;
+}
+
+.habit-day {
+flex: 1;
+height: 24px;
+border-radius: 4px;
+background: var(–rose-pale);
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: ‘DM Mono’, monospace;
+font-size: 8px;
+color: var(–muted);
+cursor: pointer;
+transition: all 0.2s;
+letter-spacing: 0px;
+}
+
+.habit-day.done { background: var(–rose); color: white; }
+.habit-spirit .habit-day.done { background: var(–sage); }
+.habit-reading .habit-day.done { background: var(–brown-light); color: white; }
+.habit-grillz .habit-day.done { background: var(–gold); color: white; }
+
+.habit-streak {
+margin-top: 10px;
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+color: var(–muted);
+letter-spacing: 1px;
+}
+
+/* ── GOALS ── */
+.goals-list {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.goal-card {
+background: var(–white);
+border: 1px solid var(–border);
+border-radius: 14px;
+padding: 20px;
+position: relative;
+}
+
+.goal-category {
+font-family: ‘DM Mono’, monospace;
+font-size: 9px;
+letter-spacing: 2px;
+text-transform: uppercase;
+margin-bottom: 6px;
+}
+
+.cat-finance { color: var(–gold); }
+.cat-career { color: var(–rose-deep); }
+.cat-personal { color: var(–sage); }
+.cat-business { color: var(–brown); }
+
+.goal-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 18px;
+color: var(–text);
+margin-bottom: 6px;
+line-height: 1.3;
+}
+
+.goal-desc {
+font-size: 13px;
+color: var(–text2);
+line-height: 1.6;
+margin-bottom: 12px;
+}
+
+.goal-deadline {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+color: var(–muted);
+letter-spacing: 1px;
+}
+
+.goal-progress-bar {
+height: 4px;
+background: var(–cream2);
+border-radius: 4px;
+overflow: hidden;
+margin-top: 10px;
+}
+
+.goal-progress-fill {
+height: 100%;
+border-radius: 4px;
+transition: width 0.5s ease;
+}
+
+.fill-finance { background: linear-gradient(90deg, #d4c070, var(–gold)); }
+.fill-career { background: linear-gradient(90deg, var(–rose), var(–rose-deep)); }
+.fill-personal { background: linear-gradient(90deg, #b8c9b6, var(–sage)); }
+.fill-business { background: linear-gradient(90deg, #c4a898, var(–brown)); }
+
+/* ── AFFIRMATIONS ── */
+#affirmations { background: linear-gradient(160deg, var(–rose-blush), var(–cream2)); }
+
+.affirmation-card {
+background: var(–white);
+border: 1px solid var(–rose);
+border-radius: 16px;
+padding: 28px 24px;
+text-align: center;
+margin-bottom: 16px;
+box-shadow: 0 4px 20px rgba(212,136,142,0.1);
+}
+
+.affirmation-text {
+font-family: ‘Playfair Display’, serif;
+font-size: 20px;
+font-style: italic;
+color: var(–text);
+line-height: 1.6;
+margin-bottom: 12px;
+}
+
+.affirmation-author {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+letter-spacing: 2px;
+color: var(–rose-deep);
+text-transform: uppercase;
+}
+
+.affirmation-nav {
+display: flex;
+justify-content: center;
+gap: 8px;
+margin-top: 12px;
+}
+
+.aff-btn {
+background: var(–rose-pale);
+border: 1px solid var(–rose);
+color: var(–rose-deep);
+padding: 8px 20px;
+border-radius: 20px;
+font-size: 13px;
+cursor: pointer;
+font-family: ‘DM Sans’, sans-serif;
+transition: background 0.2s;
+}
+
+.aff-btn:hover { background: var(–rose); color: white; }
+
+/* ── FOOTER ── */
+footer {
+background: var(–cream2);
+border-top: 1px solid var(–border);
+padding: 40px 24px;
+text-align: center;
+}
+
+.footer-name {
+font-family: ‘Playfair Display’, serif;
+font-size: 24px;
+font-style: italic;
+color: var(–rose-deep);
+margin-bottom: 8px;
+}
+
+.footer-quote {
+font-size: 14px;
+color: var(–muted);
+font-style: italic;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes softUp {
+from { opacity: 0; transform: translateY(16px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+opacity: 0;
+transform: translateY(20px);
+transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 400px) {
+.habits-grid { grid-template-columns: 1fr; }
+nav { padding: 0 12px; }
+.nav-tabs a { padding: 6px 8px; font-size: 9px; }
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">Kay 🖤</div>
+  <ul class="nav-tabs">
+    <li><a href="#finances">Money</a></li>
+    <li><a href="#crcst">CRCST</a></li>
+    <li><a href="#dallas">Dallas</a></li>
+    <li><a href="#habits">Habits</a></li>
+    <li><a href="#goals">Goals</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section id="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-eyebrow">My World — Personal Dashboard</div>
+  <h1 class="hero-title">
+    <span class="t1">Sovereign.</span>
+    <span class="t2">Rising.</span>
+  </h1>
+  <p class="hero-desc">23. Grillz Artist. Sterile Processing Tech. Moving to Dallas. Building something real — one day at a time.</p>
+  <div class="hero-pills">
+    <span class="pill rose">Noire Grillz 🖤</span>
+    <span class="pill sage">CRCST Candidate</span>
+    <span class="pill gold">Dallas Bound ✈️</span>
+  </div>
+  <div class="countdown-strip">
+    <div class="countdown-card">
+      <div class="countdown-num" id="daysToMove">—</div>
+      <div class="countdown-label">To Dallas</div>
+    </div>
+    <div class="countdown-card">
+      <div class="countdown-num" id="daysToExam">—</div>
+      <div class="countdown-label">To Exam</div>
+    </div>
+    <div class="countdown-card">
+      <div class="countdown-num" id="weeksLeft">—</div>
+      <div class="countdown-label">Weeks Left</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCES -->
+
+<section id="finances">
+  <div class="sec-header reveal">
+    <div class="sec-label">Money & Bills</div>
+    <h2 class="sec-title">Get <em>financially</em> right</h2>
+  </div>
+
+  <div class="savings-card reveal">
+    <div class="savings-top">
+      <div>
+        <div class="savings-goal-label">Dallas Move Fund</div>
+        <div class="savings-amount">$<span id="savedAmount">0</span></div>
+        <div class="savings-goal">Goal: $1,500 by September</div>
+      </div>
+      <div class="savings-pct" id="savedPct">0%</div>
+    </div>
+    <div class="savings-bar-bg">
+      <div class="savings-bar-fill" id="savingsBar" style="width:0%"></div>
+    </div>
+    <div class="savings-input-row">
+      <input class="savings-input" id="savingsInput" type="number" placeholder="Add amount saved..." />
+      <button class="btn-rose" onclick="updateSavings()">Save</button>
+    </div>
+  </div>
+
+  <div class="sec-header reveal" style="margin-top:32px">
+    <div class="sec-label">Bills Tracker</div>
+    <h2 class="sec-title" style="font-size:22px">Stay <em>on top</em> of it</h2>
+  </div>
+
+  <div class="bills-list reveal" id="billsList">
+    <div class="bill-row" onclick="toggleBill(this)">
+      <div class="bill-check">✓</div>
+      <div class="bill-name">Rent / Housing</div>
+      <div>
+        <div class="bill-amount">—</div>
+        <div class="bill-due">MONTHLY</div>
+      </div>
+    </div>
+    <div class="bill-row" onclick="toggleBill(this)">
+      <div class="bill-check">✓</div>
+      <div class="bill-name">Phone Bill</div>
+      <div>
+        <div class="bill-amount">—</div>
+        <div class="bill-due">MONTHLY</div>
+      </div>
+    </div>
+    <div class="bill-row" onclick="toggleBill(this)">
+      <div class="bill-check">✓</div>
+      <div class="bill-name">Car Insurance</div>
+      <div>
+        <div class="bill-amount">—</div>
+        <div class="bill-due">MONTHLY</div>
+      </div>
+    </div>
+    <div class="bill-row" onclick="toggleBill(this)">
+      <div class="bill-check">✓</div>
+      <div class="bill-name">Credit Card</div>
+      <div>
+        <div class="bill-amount">—</div>
+        <div class="bill-due">MONTHLY</div>
+      </div>
+    </div>
+    <div class="bill-row" onclick="toggleBill(this)">
+      <div class="bill-check">✓</div>
+      <div class="bill-name">Subscriptions</div>
+      <div>
+        <div class="bill-amount">—</div>
+        <div class="bill-due">MONTHLY</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRCST -->
+
+<section id="crcst">
+  <div class="sec-header reveal">
+    <div class="sec-label">Certification Prep</div>
+    <h2 class="sec-title">CRCST <em>Exam</em></h2>
+  </div>
+
+  <div class="exam-countdown reveal">
+    <div class="exam-date-label">Target Exam Date</div>
+    <div class="exam-date-text">Before September 2025</div>
+    <div class="exam-days-left" id="examDaysLeft">Loading...</div>
+  </div>
+
+  <div class="crcst-domains reveal" id="crcstDomains">
+
+```
+<div class="domain-card" onclick="toggleDomain(this)">
+  <div class="domain-header">
+    <div class="domain-icon">🧼</div>
+    <div class="domain-name">Decontamination</div>
+    <div class="domain-pct" data-topics="6">0%</div>
+  </div>
+  <div class="domain-bar-bg"><div class="domain-bar-fill" style="width:0%"></div></div>
+  <div class="domain-topics">
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Point of use treatment & transport</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Sorting & disassembly of instruments</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Manual cleaning methods</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Mechanical cleaning equipment</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Inspection & quality control</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">PPE & safety in decontamination area</div></div>
+  </div>
+</div>
+
+<div class="domain-card" onclick="toggleDomain(this)">
+  <div class="domain-header">
+    <div class="domain-icon">📦</div>
+    <div class="domain-name">Packaging</div>
+    <div class="domain-pct" data-topics="5">0%</div>
+  </div>
+  <div class="domain-bar-bg"><div class="domain-bar-fill" style="width:0%"></div></div>
+  <div class="domain-topics">
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Packaging materials & selection</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Set assembly & instrument counts</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Wrapping techniques</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Labeling & documentation</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Sterilization indicators & monitoring</div></div>
+  </div>
+</div>
+
+<div class="domain-card" onclick="toggleDomain(this)">
+  <div class="domain-header">
+    <div class="domain-icon">♨️</div>
+    <div class="domain-name">Sterilization</div>
+    <div class="domain-pct" data-topics="6">0%</div>
+  </div>
+  <div class="domain-bar-bg"><div class="domain-bar-fill" style="width:0%"></div></div>
+  <div class="domain-topics">
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Steam sterilization (autoclave)</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Low temperature sterilization methods</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Sterilization parameters & cycles</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Biological & chemical indicators</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Load configuration & documentation</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Sterility maintenance & event-related</div></div>
+  </div>
+</div>
+
+<div class="domain-card" onclick="toggleDomain(this)">
+  <div class="domain-header">
+    <div class="domain-icon">🏥</div>
+    <div class="domain-name">Storage & Distribution</div>
+    <div class="domain-pct" data-topics="4">0%</div>
+  </div>
+  <div class="domain-bar-bg"><div class="domain-bar-fill" style="width:0%"></div></div>
+  <div class="domain-topics">
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Sterile storage conditions</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Inventory management & rotation</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Case cart preparation</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Loaner instrumentation handling</div></div>
+  </div>
+</div>
+
+<div class="domain-card" onclick="toggleDomain(this)">
+  <div class="domain-header">
+    <div class="domain-icon">⚕️</div>
+    <div class="domain-name">Anatomy & Medical Terms</div>
+    <div class="domain-pct" data-topics="5">0%</div>
+  </div>
+  <div class="domain-bar-bg"><div class="domain-bar-fill" style="width:0%"></div></div>
+  <div class="domain-topics">
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Basic anatomy for surgical procedures</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Surgical terminology</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Microbiology & infection control basics</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Bloodborne pathogens & OSHA standards</div></div>
+    <div class="topic-item" onclick="toggleTopic(event,this)"><div class="topic-check">✓</div><div class="topic-text">Quality assurance in sterile processing</div></div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- DALLAS MOVE -->
+
+<section id="dallas">
+  <div class="sec-header reveal">
+    <div class="sec-label">September Move</div>
+    <h2 class="sec-title">Dallas <em>Bound</em> ✈️</h2>
+  </div>
+
+  <div class="move-categories reveal">
+
+```
+<div class="move-cat">
+  <div class="move-cat-header">
+    <div class="move-cat-icon">💰</div>
+    <div class="move-cat-name">Financial Prep</div>
+    <div class="move-cat-progress" id="fin-prog">0/5</div>
+  </div>
+  <div class="move-cat-body" id="fin-items">
+    <div class="move-item" onclick="toggleMove(this,'fin')"><div class="move-check">✓</div><div class="move-text">Save $1,500 move fund</div></div>
+    <div class="move-item" onclick="toggleMove(this,'fin')"><div class="move-check">✓</div><div class="move-text">Pay off or catch up all current bills before leaving</div></div>
+    <div class="move-item" onclick="toggleMove(this,'fin')"><div class="move-check">✓</div><div class="move-text">Research Dallas hospital pay rates for SPD techs</div></div>
+    <div class="move-item" onclick="toggleMove(this,'fin')"><div class="move-check">✓</div><div class="move-text">Start building emergency fund ($500 minimum)</div></div>
+    <div class="move-item" onclick="toggleMove(this,'fin')"><div class="move-check">✓</div><div class="move-text">Begin working on credit score improvement</div></div>
+  </div>
+</div>
+
+<div class="move-cat">
+  <div class="move-cat-header">
+    <div class="move-cat-icon">💼</div>
+    <div class="move-cat-name">Career & Job</div>
+    <div class="move-cat-progress" id="job-prog">0/5</div>
+  </div>
+  <div class="move-cat-body" id="job-items">
+    <div class="move-item" onclick="toggleMove(this,'job')"><div class="move-check">✓</div><div class="move-text">Pass CRCST exam before September</div></div>
+    <div class="move-item" onclick="toggleMove(this,'job')"><div class="move-check">✓</div><div class="move-text">Update resume with CRCST certification</div></div>
+    <div class="move-item" onclick="toggleMove(this,'job')"><div class="move-check">✓</div><div class="move-text">Apply to Dallas area hospitals (PRN or part time)</div></div>
+    <div class="move-item" onclick="toggleMove(this,'job')"><div class="move-check">✓</div><div class="move-text">Research travel SPD tech opportunities</div></div>
+    <div class="move-item" onclick="toggleMove(this,'job')"><div class="move-check">✓</div><div class="move-text">Line up at least one job offer before moving</div></div>
+  </div>
+</div>
+
+<div class="move-cat">
+  <div class="move-cat-header">
+    <div class="move-cat-icon">🏠</div>
+    <div class="move-cat-name">Living Situation</div>
+    <div class="move-cat-progress" id="liv-prog">0/4</div>
+  </div>
+  <div class="move-cat-body" id="liv-items">
+    <div class="move-item" onclick="toggleMove(this,'liv')"><div class="move-check">✓</div><div class="move-text">Confirm move-in date with sister</div></div>
+    <div class="move-item" onclick="toggleMove(this,'liv')"><div class="move-check">✓</div><div class="move-text">Sort out what you're bringing vs leaving behind</div></div>
+    <div class="move-item" onclick="toggleMove(this,'liv')"><div class="move-check">✓</div><div class="move-text">Ship or transport essentials to Dallas</div></div>
+    <div class="move-item" onclick="toggleMove(this,'liv')"><div class="move-check">✓</div><div class="move-text">Update address on all accounts & IDs</div></div>
+  </div>
+</div>
+
+<div class="move-cat">
+  <div class="move-cat-header">
+    <div class="move-cat-icon">🖤</div>
+    <div class="move-cat-name">Noire Grillz — Dallas Setup</div>
+    <div class="move-cat-progress" id="ng-prog">0/5</div>
+  </div>
+  <div class="move-cat-body" id="ng-items">
+    <div class="move-item" onclick="toggleMove(this,'ng')"><div class="move-check">✓</div><div class="move-text">Research Dallas grillz market & competition</div></div>
+    <div class="move-item" onclick="toggleMove(this,'ng')"><div class="move-check">✓</div><div class="move-text">Find a caster in or near Dallas</div></div>
+    <div class="move-item" onclick="toggleMove(this,'ng')"><div class="move-check">✓</div><div class="move-text">Set up workspace at sister's place</div></div>
+    <div class="move-item" onclick="toggleMove(this,'ng')"><div class="move-check">✓</div><div class="move-text">Build Dallas clientele before arriving (Instagram)</div></div>
+    <div class="move-item" onclick="toggleMove(this,'ng')"><div class="move-check">✓</div><div class="move-text">Transport all grillz equipment safely</div></div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- HABITS -->
+
+<section id="habits">
+  <div class="sec-header reveal">
+    <div class="sec-label">Daily Practice</div>
+    <h2 class="sec-title">How you <em>show up</em></h2>
+  </div>
+  <p style="font-size:13px; color:var(--muted); margin-bottom:20px; font-family:'DM Mono',monospace; letter-spacing:1px;" class="reveal">TAP EACH DAY TO LOG IT</p>
+
+  <div class="habits-grid reveal">
+    <div class="habit-card habit-health">
+      <span class="habit-icon">🌸</span>
+      <div class="habit-name">Body & Health</div>
+      <div class="habit-week" id="h-health">
+        <div class="habit-day" onclick="toggleHabit(this,'health',0)">M</div>
+        <div class="habit-day" onclick="toggleHabit(this,'health',1)">T</div>
+        <div class="habit-day" onclick="toggleHabit(this,'health',2)">W</div>
+        <div class="habit-day" onclick="toggleHabit(this,'health',3)">T</div>
+        <div class="habit-day" onclick="toggleHabit(this,'health',4)">F</div>
+        <div class="habit-day" onclick="toggleHabit(this,'health',5)">S</div>
+        <div class="habit-day" onclick="toggleHabit(this,'health',6)">S</div>
+      </div>
+      <div class="habit-streak" id="streak-health">0 day streak</div>
+    </div>
+
+```
+<div class="habit-card habit-reading">
+  <span class="habit-icon">📖</span>
+  <div class="habit-name">Reading & Learning</div>
+  <div class="habit-week" id="h-reading">
+    <div class="habit-day" onclick="toggleHabit(this,'reading',0)">M</div>
+    <div class="habit-day" onclick="toggleHabit(this,'reading',1)">T</div>
+    <div class="habit-day" onclick="toggleHabit(this,'reading',2)">W</div>
+    <div class="habit-day" onclick="toggleHabit(this,'reading',3)">T</div>
+    <div class="habit-day" onclick="toggleHabit(this,'reading',4)">F</div>
+    <div class="habit-day" onclick="toggleHabit(this,'reading',5)">S</div>
+    <div class="habit-day" onclick="toggleHabit(this,'reading',6)">S</div>
+  </div>
+  <div class="habit-streak" id="streak-reading">0 day streak</div>
+</div>
+
+<div class="habit-card habit-spirit">
+  <span class="habit-icon">🕊️</span>
+  <div class="habit-name">Spiritual & Mindset</div>
+  <div class="habit-week" id="h-spirit">
+    <div class="habit-day" onclick="toggleHabit(this,'spirit',0)">M</div>
+    <div class="habit-day" onclick="toggleHabit(this,'spirit',1)">T</div>
+    <div class="habit-day" onclick="toggleHabit(this,'spirit',2)">W</div>
+    <div class="habit-day" onclick="toggleHabit(this,'spirit',3)">T</div>
+    <div class="habit-day" onclick="toggleHabit(this,'spirit',4)">F</div>
+    <div class="habit-day" onclick="toggleHabit(this,'spirit',5)">S</div>
+    <div class="habit-day" onclick="toggleHabit(this,'spirit',6)">S</div>
+  </div>
+  <div class="habit-streak" id="streak-spirit">0 day streak</div>
+</div>
+
+<div class="habit-card habit-grillz">
+  <span class="habit-icon">🖤</span>
+  <div class="habit-name">Noire Grillz Hustle</div>
+  <div class="habit-week" id="h-grillz">
+    <div class="habit-day" onclick="toggleHabit(this,'grillz',0)">M</div>
+    <div class="habit-day" onclick="toggleHabit(this,'grillz',1)">T</div>
+    <div class="habit-day" onclick="toggleHabit(this,'grillz',2)">W</div>
+    <div class="habit-day" onclick="toggleHabit(this,'grillz',3)">T</div>
+    <div class="habit-day" onclick="toggleHabit(this,'grillz',4)">F</div>
+    <div class="habit-day" onclick="toggleHabit(this,'grillz',5)">S</div>
+    <div class="habit-day" onclick="toggleHabit(this,'grillz',6)">S</div>
+  </div>
+  <div class="habit-streak" id="streak-grillz">0 day streak</div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- GOALS -->
+
+<section id="goals">
+  <div class="sec-header reveal">
+    <div class="sec-label">The Big Picture</div>
+    <h2 class="sec-title">What I'm <em>building</em></h2>
+  </div>
+
+  <div class="goals-list reveal">
+    <div class="goal-card">
+      <div class="goal-category cat-career">CAREER</div>
+      <div class="goal-title">Pass CRCST Before September</div>
+      <div class="goal-desc">Get certified before the move so you walk into Dallas with credentials in hand. Opens doors to better hospital pay, travel tech opportunities, and PRN flexibility.</div>
+      <div class="goal-deadline">TARGET → BEFORE SEPT 2025</div>
+      <div class="goal-progress-bar"><div class="goal-progress-fill fill-career" style="width:30%"></div></div>
+    </div>
+
+```
+<div class="goal-card">
+  <div class="goal-category cat-finance">FINANCE</div>
+  <div class="goal-title">Save $1,500 Move Fund</div>
+  <div class="goal-desc">Land in Dallas with a cushion. Low overhead at sister's place means you can stack faster — every extra dollar goes to the fund and Noire Grillz startup costs.</div>
+  <div class="goal-deadline">TARGET → SEPTEMBER 2025</div>
+  <div class="goal-progress-bar"><div class="goal-progress-fill fill-finance" id="goalSavingsBar" style="width:0%"></div></div>
+</div>
+
+<div class="goal-card">
+  <div class="goal-category cat-business">BUSINESS</div>
+  <div class="goal-title">First 5 Paying Grillz Orders</div>
+  <div class="goal-desc">Build portfolio, post consistently, take first real orders. The goal is proof of concept before Dallas — so you arrive with momentum, not just a plan.</div>
+  <div class="goal-deadline">TARGET → BEFORE MOVE</div>
+  <div class="goal-progress-bar"><div class="goal-progress-fill fill-business" style="width:10%"></div></div>
+</div>
+
+<div class="goal-card">
+  <div class="goal-category cat-personal">PERSONAL</div>
+  <div class="goal-title">Sovereign Woman in Full</div>
+  <div class="goal-desc">Keep taking care of yourself the way you already do — baths, books, good food, inner work. You can't pour from an empty cup. The rest follows when you're grounded.</div>
+  <div class="goal-deadline">ONGOING — EVERY DAY</div>
+  <div class="goal-progress-bar"><div class="goal-progress-fill fill-personal" style="width:65%"></div></div>
+</div>
+
+<div class="goal-card">
+  <div class="goal-category cat-business">THE DREAM</div>
+  <div class="goal-title">Entrepreneur Full Time</div>
+  <div class="goal-desc">Healthcare PRN on your terms. Noire Grillz as your primary income. Multiple streams. Your time is yours. Dallas is the launchpad — not the destination.</div>
+  <div class="goal-deadline">TARGET → 12–18 MONTHS</div>
+  <div class="goal-progress-bar"><div class="goal-progress-fill fill-business" style="width:5%"></div></div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- AFFIRMATIONS -->
+
+<section id="affirmations">
+  <div class="sec-header reveal">
+    <div class="sec-label">For You</div>
+    <h2 class="sec-title">Remember <em>this</em></h2>
+  </div>
+
+  <div class="affirmation-card reveal">
+    <div class="affirmation-text" id="affText">"I am not behind. I am exactly where I need to be, building what no one else can build for me."</div>
+    <div class="affirmation-author">Kay 🖤 — Sovereign Woman</div>
+  </div>
+  <div class="affirmation-nav">
+    <button class="aff-btn" onclick="prevAff()">← Prev</button>
+    <button class="aff-btn" onclick="nextAff()">Next →</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Kay 🖤</div>
+  <div class="footer-quote">"Sovereign. Rising. Unstoppable."</div>
+</footer>
+
+<script>
+const STORE = 'kay_dashboard_v1';
+function load() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch(e) { return {}; } }
+function save(d) { localStorage.setItem(STORE, JSON.stringify(d)); }
+let state = load();
+
+// ── COUNTDOWN ──
+function updateCountdowns() {
+  const now = new Date();
+  const move = new Date('2025-09-01');
+  const exam = new Date('2025-08-15');
+  const dMove = Math.max(0, Math.ceil((move - now) / 86400000));
+  const dExam = Math.max(0, Math.ceil((exam - now) / 86400000));
+  document.getElementById('daysToMove').textContent = dMove;
+  document.getElementById('daysToExam').textContent = dExam;
+  document.getElementById('weeksLeft').textContent = Math.ceil(dMove / 7);
+  document.getElementById('examDaysLeft').textContent = dExam + ' days until target exam date';
+}
+updateCountdowns();
+
+// ── SAVINGS ──
+function updateSavings() {
+  const input = document.getElementById('savingsInput');
+  const val = parseFloat(input.value);
+  if (!val || val < 0) return;
+  state.savings = (state.savings || 0) + val;
+  save(state);
+  renderSavings();
+  input.value = '';
+}
+
+function renderSavings() {
+  const amt = state.savings || 0;
+  const goal = 1500;
+  const pct = Math.min(100, Math.round((amt / goal) * 100));
+  document.getElementById('savedAmount').textContent = amt.toLocaleString();
+  document.getElementById('savedPct').textContent = pct + '%';
+  document.getElementById('savingsBar').style.width = pct + '%';
+  document.getElementById('goalSavingsBar').style.width = pct + '%';
+}
+renderSavings();
+
+// ── BILLS ──
+function toggleBill(el) {
+  el.classList.toggle('paid');
+  const name = el.querySelector('.bill-name').textContent;
+  if (!state.bills) state.bills = {};
+  state.bills[name] = el.classList.contains('paid');
+  save(state);
+}
+
+function renderBills() {
+  if (!state.bills) return;
+  document.querySelectorAll('.bill-row').forEach(row => {
+    const name = row.querySelector('.bill-name').textContent;
+    if (state.bills[name]) row.classList.add('paid');
+  });
+}
+renderBills();
+
+// ── CRCST DOMAINS ──
+function toggleDomain(card) {
+  card.classList.toggle('open');
+}
+
+function toggleTopic(e, el) {
+  e.stopPropagation();
+  el.classList.toggle('done');
+  const domain = el.closest('.domain-card');
+  updateDomainProgress(domain);
+  saveCRCST();
+}
+
+function updateDomainProgress(domain) {
+  const topics = domain.querySelectorAll('.topic-item');
+  const done = domain.querySelectorAll('.topic-item.done').length;
+  const pct = topics.length ? Math.round((done / topics.length) * 100) : 0;
+  domain.querySelector('.domain-pct').textContent = pct + '%';
+  domain.querySelector('.domain-bar-fill').style.width = pct + '%';
+}
+
+function saveCRCST() {
+  state.crcst = [];
+  document.querySelectorAll('.domain-card').forEach((domain, di) => {
+    domain.querySelectorAll('.topic-item').forEach((topic, ti) => {
+      if (topic.classList.contains('done')) {
+        state.crcst.push(di + '-' + ti);
+      }
+    });
+  });
+  save(state);
+}
+
+function renderCRCST() {
+  if (!state.crcst) return;
+  document.querySelectorAll('.domain-card').forEach((domain, di) => {
+    domain.querySelectorAll('.topic-item').forEach((topic, ti) => {
+      if (state.crcst.includes(di + '-' + ti)) {
+        topic.classList.add('done');
+      }
+    });
+    updateDomainProgress(domain);
+  });
+}
+renderCRCST();
+
+// ── MOVE CHECKLIST ──
+function toggleMove(el, cat) {
+  el.classList.toggle('done');
+  saveMoveState();
+  updateMoveProgress(cat);
+}
+
+function updateMoveProgress(cat) {
+  const items = document.querySelectorAll('#' + cat + '-items .move-item');
+  const done = document.querySelectorAll('#' + cat + '-items .move-item.done').length;
+  document.getElementById(cat + '-prog').textContent = done + '/' + items.length;
+}
+
+function saveMoveState() {
+  state.move = {};
+  ['fin','job','liv','ng'].forEach(cat => {
+    state.move[cat] = [];
+    document.querySelectorAll('#' + cat + '-items .move-item').forEach((item, i) => {
+      if (item.classList.contains('done')) state.move[cat].push(i);
+    });
+  });
+  save(state);
+}
+
+function renderMove() {
+  if (!state.move) return;
+  ['fin','job','liv','ng'].forEach(cat => {
+    if (!state.move[cat]) return;
+    state.move[cat].forEach(i => {
+      const items = document.querySelectorAll('#' + cat + '-items .move-item');
+      if (items[i]) items[i].classList.add('done');
+    });
+    updateMoveProgress(cat);
+  });
+}
+renderMove();
+
+// ── HABITS ──
+function toggleHabit(el, habit, day) {
+  el.classList.toggle('done');
+  if (!state.habits) state.habits = {};
+  if (!state.habits[habit]) state.habits[habit] = [];
+  const idx = state.habits[habit].indexOf(day);
+  if (idx > -1) state.habits[habit].splice(idx, 1);
+  else state.habits[habit].push(day);
+  save(state);
+  updateStreak(habit);
+}
+
+function updateStreak(habit) {
+  const days = state.habits && state.habits[habit] ? state.habits[habit].length : 0;
+  document.getElementById('streak-' + habit).textContent = days + ' day' + (days !== 1 ? 's' : '') + ' this week';
+}
+
+function renderHabits() {
+  if (!state.habits) return;
+  ['health','reading','spirit','grillz'].forEach(habit => {
+    if (!state.habits[habit]) return;
+    const days = document.querySelectorAll('#h-' + habit + ' .habit-day');
+    state.habits[habit].forEach(d => { if (days[d]) days[d].classList.add('done'); });
+    updateStreak(habit);
+  });
+}
+renderHabits();
+
+// ── AFFIRMATIONS ──
+const affs = [
+  '"I am not behind. I am exactly where I need to be, building what no one else can build for me."',
+  '"I take care of myself because I am worth taking care of. My softness is not weakness — it is power."',
+  '"Dallas is not running away from something. It is running toward everything I deserve."',
+  '"I am a sovereign woman. My decisions are mine. My life is mine. My future is mine."',
+  '"Every bill I pay, every book I read, every wax up I pour — it all adds up to the life I\'m building."',
+  '"I don\'t need to have it all figured out. I just need to keep moving forward with intention."',
+  '"I am 23 and I am just getting started. The best version of my life is still ahead of me."',
+  '"Healthcare pays the bills. Noire Grillz builds the legacy. Both are valid. Both are mine."',
+];
+
+let affIdx = 0;
+function nextAff() { affIdx = (affIdx + 1) % affs.length; document.getElementById('affText').textContent = affs[affIdx]; }
+function prevAff() { affIdx = (affIdx - 1 + affs.length) % affs.length; document.getElementById('affText').textContent = affs[affIdx]; }
+
+// ── REVEAL ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
